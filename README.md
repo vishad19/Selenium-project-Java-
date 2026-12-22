@@ -151,4 +151,4 @@ The test suite uses Selenium WebDriver to interact with application elements and
 
 Java | Selenium Automation Testing | TestNG
 
-GitHub: YOUR_GITHUB_PROFILE_URL
+
