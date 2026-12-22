@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect | Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-icon">CC</div>
+            <div>
+                <h2>CampusConnect</h2>
+                <p>Student Portal</p>
+            </div>
+        </div>
+        <span class="header-tag">STUDENT ACCESS</span>
+    </header>
+
+    <main class="main-container">
+
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <span class="eyebrow">YOUR CAMPUS. YOUR FUTURE.</span>
+                <h1>Welcome to your<br><span>student community.</span></h1>
+                <p>
+                    Connect with your college experience through one
+                    simple and secure student portal.
+                </p>
+
+                <div class="benefit">
+                    <span>✓</span>
+                    Easy student account registration
+                </div>
+                <div class="benefit">
+                    <span>✓</span>
+                    Convenient student login
+                </div>
+                <div class="benefit">
+                    <span>✓</span>
+                    Access from anywhere
+                </div>
+            </div>
+            <div class="welcome-decoration">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+                <div class="college-symbol">✦</div>
+            </div>
+        </section>
+
+        <section class="auth-section">
+
+            <!-- Registration Form: shown first -->
+            <div class="auth-card" id="registerCard">
+
+                <div class="form-heading">
+                    <span class="form-label">NEW STUDENT</span>
+                    <h2>Create your account</h2>
+                    <p>Register to access your CampusConnect portal.</p>
+                </div>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input
+                            type="text"
+                            id="regName"
+                            placeholder="Enter your full name"
+                            data-testid="reg-name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">College Email</label>
+                        <input
+                            type="email"
+                            id="regEmail"
+                            placeholder="Enter your email address"
+                            data-testid="reg-email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regStudentId">Student ID</label>
+                        <input
+                            type="text"
+                            id="regStudentId"
+                            placeholder="Example: CC2026001"
+                            data-testid="reg-student-id"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="regPassword"
+                                placeholder="Create a password"
+                                data-testid="reg-password"
+                                required>
+                            <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('regPassword', this)">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Re-enter your password"
+                            data-testid="confirm-password"
+                            required>
+                    </div>
+
+                    <div class="terms-row">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            I agree to the terms and conditions.
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="primary-button"
+                        id="registerBtn"
+                        data-testid="register-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Already registered?
+                    <a href="#" id="showLogin">Login here</a>
+                </p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-card hidden" id="loginCard">
+
+                <div class="form-heading">
+                    <span class="form-label">WELCOME BACK</span>
+                    <h2>Student Login</h2>
+                    <p>Enter your credentials to access your account.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="loginEmail">College Email</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your registered email"
+                            data-testid="login-email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                data-testid="login-password"
+                                required>
+                            <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('loginPassword', this)">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <a href="#" id="forgotPassword">Forgot password?</a>
+                    </div>
+
+                    <button type="submit"
+                        class="primary-button"
+                        id="login-button">
+                        Login to Portal
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    New student?
+                    <a href="#" id="showRegister">Create an account</a>
+                </p>
+            </div>
+
+            <!-- Successful Login -->
+            <div class="auth-card hidden" id="successCard">
+                <div class="success-icon">✓</div>
+                <div class="form-heading">
+                    <span class="form-label">LOGIN SUCCESSFUL</span>
+                    <h2>Welcome, <span id="studentWelcome"></span>!</h2>
+                    <p>You have successfully logged in to CampusConnect.</p>
+                </div>
+
+                <div class="account-info">
+                    <p><strong>Email:</strong> <span id="welcomeEmail"></span></p>
+                    <p><strong>Student ID:</strong> <span id="welcomeId"></span></p>
+                </div>
+
+                <button type="button"
+                    class="primary-button"
+                    id="logoutBtn"
+                    data-testid="logout-button">
+                    Logout
+                </button>
+            </div>
+
+            <div id="messageBox" class="message-box hidden"
+                role="alert" aria-live="polite"></div>
+
+        </section>
+    </main>
+
+    <footer>
+        © 2026 CampusConnect Student Portal. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
